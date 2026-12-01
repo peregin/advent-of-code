@@ -1,10 +1,14 @@
-
+import kotlin.Keys._
 
 name := "advent-of-code"
 organization := "velocorner.com"
 version := "1.0.0"
 
-scalaVersion := "3.3.6"
+enablePlugins(KotlinPlugin)
+
+scalaVersion := "3.10.1"
+kotlinVersion := "2.1.21"
+kotlincJvmTarget := "21"
 scalacOptions ++= Seq(
   "-deprecation",
   "-feature",
@@ -13,7 +17,7 @@ scalacOptions ++= Seq(
 )
 
 libraryDependencies += "com.github.simerplaha" % "slack3d_2.13" % "0.1.0" withSources () withJavadoc ()
-libraryDependencies += "org.scala-lang.modules" %% "scala-parallel-collections" % "1.0.4"
+libraryDependencies += "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.0"
 //libraryDependencies += "org.typelevel" %% "cats-effect" % "3.4.2" withSources () withJavadoc ()
 
 onLoadMessage := Def.setting {
