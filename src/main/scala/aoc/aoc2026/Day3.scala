@@ -39,6 +39,25 @@ object Day3 extends aoc.Aoc("aoc2026/input3.txt", _.toArray):
       }
     }
 
+  def countSquaresWithRotation(g: Grid): Long = {
+    val trees = (for {
+      y <- g.indices
+      x <- g(y).indices
+      if g(y)(x) == '#'
+    } yield Coord(y, x)).toSet
+
+    var total = 0L
+    for {
+      a <- trees
+      b <- trees
+      // each square has exactly one clockwise edge pointing right and level or down
+      if b.x > a.x && b.y >= a.y
+      perpendicular = Coord(b.x - a.x, a.y - b.y)
+      if trees.contains(a + perpendicular) && trees.contains(b + perpendicular)
+    } total += 1
+    total
+  }
+
   //grid.print()
 
   val squares = mutable.HashSet[Square]()
@@ -56,4 +75,5 @@ object Day3 extends aoc.Aoc("aoc2026/input3.txt", _.toArray):
   //println(s"res: $squares")
   //grid.print(squares)
 
-  println(s"res: ${squares.size}")
+  println(s"res: ${squares.size}") // 292
+  println(s"Part 2: ${countSquaresWithRotation(grid)}") // 1021
